@@ -1,0 +1,427 @@
+[
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "fixed-profile-2",
+      "op": "profile",
+      "timer": "fixed",
+      "tick": 2,
+      "marker": "A",
+      "cooldown": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "fixed-profile-4",
+      "op": "profile",
+      "timer": "fixed",
+      "tick": 4,
+      "marker": "B",
+      "cooldown": 5
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "fixed-profile-5",
+      "op": "profile",
+      "timer": "fixed",
+      "tick": 5,
+      "marker": "C",
+      "cooldown": 3
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "fixed-profile-6",
+      "op": "profile",
+      "timer": "fixed",
+      "tick": 6,
+      "marker": "D",
+      "cooldown": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "fixed-profile-8",
+      "op": "profile",
+      "timer": "fixed",
+      "tick": 8,
+      "marker": "E",
+      "cooldown": 2
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "fixed-reload-0",
+      "op": "reload",
+      "timer": "fixed",
+      "stride": 2,
+      "revision": 0
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "fixed-pulse-0",
+      "op": "pulse",
+      "timer": "fixed",
+      "id": "fixed-pulse-0",
+      "revision": 1
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "fixed-sample-0",
+      "op": "sample",
+      "timer": "fixed",
+      "id": "fixed-sample-0",
+      "pulse": "fixed-pulse-0"
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "fixed-pulse-1",
+      "op": "pulse",
+      "timer": "fixed",
+      "id": "fixed-pulse-1",
+      "revision": 1
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "fixed-sample-1",
+      "op": "sample",
+      "timer": "fixed",
+      "id": "fixed-sample-1",
+      "pulse": "fixed-pulse-1"
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "fixed-pulse-2",
+      "op": "pulse",
+      "timer": "fixed",
+      "id": "fixed-pulse-2",
+      "revision": 1
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "fixed-sample-2",
+      "op": "sample",
+      "timer": "fixed",
+      "id": "fixed-sample-2",
+      "pulse": "fixed-pulse-2"
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "fixed-pulse-3",
+      "op": "pulse",
+      "timer": "fixed",
+      "id": "fixed-pulse-3",
+      "revision": 1
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "fixed-sample-3",
+      "op": "sample",
+      "timer": "fixed",
+      "id": "fixed-sample-3",
+      "pulse": "fixed-pulse-3"
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "phase-profile-2",
+      "op": "profile",
+      "timer": "phase",
+      "tick": 2,
+      "marker": "A",
+      "cooldown": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "phase-profile-4",
+      "op": "profile",
+      "timer": "phase",
+      "tick": 4,
+      "marker": "B",
+      "cooldown": 5
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "phase-profile-5",
+      "op": "profile",
+      "timer": "phase",
+      "tick": 5,
+      "marker": "C",
+      "cooldown": 3
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "phase-profile-6",
+      "op": "profile",
+      "timer": "phase",
+      "tick": 6,
+      "marker": "D",
+      "cooldown": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "phase-profile-8",
+      "op": "profile",
+      "timer": "phase",
+      "tick": 8,
+      "marker": "E",
+      "cooldown": 2
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "phase-reload-0",
+      "op": "reload",
+      "timer": "phase",
+      "stride": 2,
+      "revision": 0
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "phase-pulse-0",
+      "op": "pulse",
+      "timer": "phase",
+      "id": "phase-pulse-0",
+      "revision": 1
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "phase-sample-0",
+      "op": "sample",
+      "timer": "phase",
+      "id": "phase-sample-0",
+      "pulse": "phase-pulse-0"
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "phase-reload-1",
+      "op": "reload",
+      "timer": "phase",
+      "stride": 3,
+      "revision": 1
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "phase-pulse-1",
+      "op": "pulse",
+      "timer": "phase",
+      "id": "phase-pulse-1",
+      "revision": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "phase-sample-1",
+      "op": "sample",
+      "timer": "phase",
+      "id": "phase-sample-1",
+      "pulse": "phase-pulse-1"
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "phase-pulse-2",
+      "op": "pulse",
+      "timer": "phase",
+      "id": "phase-pulse-2",
+      "revision": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "phase-sample-2",
+      "op": "sample",
+      "timer": "phase",
+      "id": "phase-sample-2",
+      "pulse": "phase-pulse-2"
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "isolated-profile-2",
+      "op": "profile",
+      "timer": "isolated",
+      "tick": 2,
+      "marker": "A",
+      "cooldown": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "isolated-profile-4",
+      "op": "profile",
+      "timer": "isolated",
+      "tick": 4,
+      "marker": "B",
+      "cooldown": 5
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "isolated-profile-5",
+      "op": "profile",
+      "timer": "isolated",
+      "tick": 5,
+      "marker": "C",
+      "cooldown": 3
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "isolated-profile-6",
+      "op": "profile",
+      "timer": "isolated",
+      "tick": 6,
+      "marker": "D",
+      "cooldown": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "isolated-profile-8",
+      "op": "profile",
+      "timer": "isolated",
+      "tick": 8,
+      "marker": "E",
+      "cooldown": 2
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "isolated-reload-0",
+      "op": "reload",
+      "timer": "isolated",
+      "stride": 2,
+      "revision": 0
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "isolated-pulse-0",
+      "op": "pulse",
+      "timer": "isolated",
+      "id": "isolated-pulse-0",
+      "revision": 1
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "isolated-sample-0",
+      "op": "sample",
+      "timer": "isolated",
+      "id": "isolated-sample-0",
+      "pulse": "isolated-pulse-0"
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "isolated-reload-1",
+      "op": "reload",
+      "timer": "isolated",
+      "stride": 4,
+      "revision": 1
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "isolated-pulse-1",
+      "op": "pulse",
+      "timer": "isolated",
+      "id": "isolated-pulse-1",
+      "revision": 2
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "isolated-sample-1",
+      "op": "sample",
+      "timer": "isolated",
+      "id": "isolated-sample-1",
+      "pulse": "isolated-pulse-1"
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "isolated-reload-2",
+      "op": "reload",
+      "timer": "isolated",
+      "stride": 2,
+      "revision": 2
+    }
+  },
+  {
+    "command": "divider",
+    "input": {
+      "event_id": "isolated-pulse-2",
+      "op": "pulse",
+      "timer": "isolated",
+      "id": "isolated-pulse-2",
+      "revision": 3
+    }
+  },
+  {
+    "command": "probe",
+    "input": {
+      "event_id": "isolated-sample-2",
+      "op": "sample",
+      "timer": "isolated",
+      "id": "isolated-sample-2",
+      "pulse": "isolated-pulse-2"
+    }
+  }
+]
