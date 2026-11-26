@@ -1,0 +1,178 @@
+[
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s1",
+      "op": "source-register",
+      "id": "time-a",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s2",
+      "op": "source-register",
+      "id": "time-b",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s3",
+      "op": "sample-record",
+      "id": "a1",
+      "source": "time-a",
+      "epoch": 1,
+      "seq": 1,
+      "low": 100,
+      "high": 120,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s4",
+      "op": "sample-record",
+      "id": "b1",
+      "source": "time-b",
+      "epoch": 1,
+      "seq": 1,
+      "low": 100,
+      "high": 120,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s5",
+      "op": "window-consensus",
+      "id": "w1",
+      "node": "node-a",
+      "at": 100,
+      "max_age": 5
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "c1",
+      "op": "node-register",
+      "id": "node-a",
+      "uid": "nuid-a",
+      "tolerance": 1
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "c2",
+      "op": "drift-evaluate",
+      "id": "d1",
+      "node": "node-a",
+      "window": "w1",
+      "reading": 102
+    }
+  },
+  {
+    "command": "window_budget",
+    "input": {
+      "event_id": "maintenance-7",
+      "op": "blackout-allow",
+      "id": "a",
+      "node": "node-a",
+      "ticks": 6
+    }
+  },
+  {
+    "command": "window_budget",
+    "input": {
+      "event_id": "maintenance-8",
+      "op": "blackout-charge",
+      "id": "b1",
+      "allowance": "a",
+      "begin": 102,
+      "end": 105
+    }
+  },
+  {
+    "command": "telemetry",
+    "input": {
+      "event_id": "maintenance-9",
+      "op": "pulse-read",
+      "id": "p2",
+      "node": "node-a",
+      "window": "w1",
+      "counter": 2,
+      "at": 102
+    }
+  },
+  {
+    "command": "telemetry",
+    "input": {
+      "event_id": "maintenance-10",
+      "op": "pulse-read",
+      "id": "p4",
+      "node": "node-a",
+      "window": "w1",
+      "counter": 4,
+      "at": 105
+    }
+  },
+  {
+    "command": "telemetry",
+    "input": {
+      "event_id": "maintenance-11",
+      "op": "pulse-inspect",
+      "id": "i1",
+      "node": "node-a",
+      "window": "w1"
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "maintenance-12",
+      "op": "drift-evaluate",
+      "id": "fence",
+      "node": "node-a",
+      "window": "w1",
+      "reading": 87
+    }
+  },
+  {
+    "command": "window_budget",
+    "input": {
+      "event_id": "maintenance-13",
+      "op": "blackout-charge",
+      "id": "b2",
+      "allowance": "a",
+      "begin": 105,
+      "end": 108
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "maintenance-14",
+      "op": "source-revoke",
+      "id": "time-b",
+      "epoch": 2
+    }
+  },
+  {
+    "command": "telemetry",
+    "input": {
+      "event_id": "maintenance-15",
+      "op": "pulse-read",
+      "id": "p5",
+      "node": "node-a",
+      "window": "w1",
+      "counter": 5,
+      "at": 107
+    }
+  }
+]

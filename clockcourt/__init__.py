@@ -6,3 +6,6 @@ MODULES.update(burnin=burnin, dispatch=dispatch)
 
 from . import timeline, exposure, calibration
 MODULES.update(timeline=timeline, exposure=exposure, calibration=calibration)
+
+from . import window_budget, telemetry
+MODULES.update(window_budget=window_budget, telemetry=telemetry)
