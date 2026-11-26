@@ -1,0 +1,188 @@
+[
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s1",
+      "op": "source-register",
+      "id": "time-a",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s2",
+      "op": "source-register",
+      "id": "time-b",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s3",
+      "op": "sample-record",
+      "id": "a1",
+      "source": "time-a",
+      "epoch": 1,
+      "seq": 1,
+      "low": 100,
+      "high": 120,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s4",
+      "op": "sample-record",
+      "id": "b1",
+      "source": "time-b",
+      "epoch": 1,
+      "seq": 1,
+      "low": 100,
+      "high": 120,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s5",
+      "op": "window-consensus",
+      "id": "w1",
+      "node": "node-a",
+      "at": 100,
+      "max_age": 5
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "c1",
+      "op": "node-register",
+      "id": "node-a",
+      "uid": "nuid-a",
+      "tolerance": 1
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "c2",
+      "op": "drift-evaluate",
+      "id": "d1",
+      "node": "node-a",
+      "window": "w1",
+      "reading": 102
+    }
+  },
+  {
+    "command": "lease",
+    "input": {
+      "op": "lease-issue",
+      "id": "lb",
+      "event_id": "shadow-7",
+      "task": "shadow-job",
+      "node": "node-a",
+      "uid": "nuid-a",
+      "start": 103,
+      "expires": 119
+    }
+  },
+  {
+    "command": "burnin",
+    "input": {
+      "op": "shadow-record",
+      "id": "early",
+      "event_id": "shadow-8",
+      "lease": "lb",
+      "receipt": "rb",
+      "cohort": "edge"
+    }
+  },
+  {
+    "command": "energy",
+    "input": {
+      "event_id": "actuator-bat",
+      "op": "battery-load",
+      "id": "bat",
+      "reserve": 8
+    }
+  },
+  {
+    "command": "energy",
+    "input": {
+      "event_id": "actuator-early",
+      "op": "battery-draw",
+      "id": "early",
+      "battery": "bat",
+      "lease": "lb",
+      "units": 3
+    }
+  },
+  {
+    "command": "lease",
+    "input": {
+      "op": "execution-ack",
+      "id": "rb",
+      "event_id": "shadow-9",
+      "lease": "lb",
+      "uid": "nuid-a",
+      "at": 115
+    }
+  },
+  {
+    "command": "energy",
+    "input": {
+      "event_id": "actuator-used",
+      "op": "battery-draw",
+      "id": "used",
+      "battery": "bat",
+      "lease": "lb",
+      "units": 3
+    }
+  },
+  {
+    "command": "oscillator",
+    "input": {
+      "event_id": "actuator-o",
+      "op": "regulator-install",
+      "id": "o",
+      "phase": 1,
+      "limit": 2,
+      "node": "node-a"
+    }
+  },
+  {
+    "command": "oscillator",
+    "input": {
+      "event_id": "actuator-m1",
+      "op": "regulator-move",
+      "id": "m1",
+      "regulator": "o",
+      "step": 2
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "actuator-fence",
+      "op": "drift-evaluate",
+      "id": "fence",
+      "node": "node-a",
+      "reading": 81,
+      "window": "w1"
+    }
+  },
+  {
+    "command": "oscillator",
+    "input": {
+      "event_id": "actuator-m2",
+      "op": "regulator-move",
+      "id": "m2",
+      "regulator": "o",
+      "step": 1
+    }
+  }
+]
