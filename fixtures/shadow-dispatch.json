@@ -1,0 +1,210 @@
+[
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s1",
+      "op": "source-register",
+      "id": "time-a",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s2",
+      "op": "source-register",
+      "id": "time-b",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s3",
+      "op": "sample-record",
+      "id": "a1",
+      "source": "time-a",
+      "epoch": 1,
+      "seq": 1,
+      "low": 100,
+      "high": 120,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s4",
+      "op": "sample-record",
+      "id": "b1",
+      "source": "time-b",
+      "epoch": 1,
+      "seq": 1,
+      "low": 100,
+      "high": 120,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s5",
+      "op": "window-consensus",
+      "id": "w1",
+      "node": "node-a",
+      "at": 100,
+      "max_age": 5
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "c1",
+      "op": "node-register",
+      "id": "node-a",
+      "uid": "nuid-a",
+      "tolerance": 1
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "c2",
+      "op": "drift-evaluate",
+      "id": "d1",
+      "node": "node-a",
+      "window": "w1",
+      "reading": 102
+    }
+  },
+  {
+    "command": "lease",
+    "input": {
+      "op": "lease-issue",
+      "id": "lb",
+      "event_id": "shadow-7",
+      "task": "shadow-job",
+      "node": "node-a",
+      "uid": "nuid-a",
+      "start": 103,
+      "expires": 119
+    }
+  },
+  {
+    "command": "burnin",
+    "input": {
+      "op": "shadow-record",
+      "id": "early",
+      "event_id": "shadow-8",
+      "lease": "lb",
+      "receipt": "rb",
+      "cohort": "edge"
+    }
+  },
+  {
+    "command": "lease",
+    "input": {
+      "op": "execution-ack",
+      "id": "rb",
+      "event_id": "shadow-9",
+      "lease": "lb",
+      "uid": "nuid-a",
+      "at": 115
+    }
+  },
+  {
+    "command": "burnin",
+    "input": {
+      "op": "shadow-record",
+      "id": "run-a",
+      "event_id": "shadow-10",
+      "lease": "lb",
+      "receipt": "rb",
+      "cohort": "edge"
+    }
+  },
+  {
+    "command": "burnin",
+    "input": {
+      "op": "shadow-qualify",
+      "id": "q0",
+      "event_id": "shadow-11",
+      "cohort": "edge",
+      "at": 115,
+      "required": 13
+    }
+  },
+  {
+    "command": "burnin",
+    "input": {
+      "op": "shadow-qualify",
+      "id": "q1",
+      "event_id": "shadow-12",
+      "cohort": "edge",
+      "at": 115,
+      "required": 12
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "op": "seat-stage",
+      "id": "seat-a",
+      "event_id": "shadow-13",
+      "cohort": "edge",
+      "certificate": "q1"
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "op": "seat-admit",
+      "id": "job-a",
+      "event_id": "shadow-14",
+      "cohort": "edge",
+      "seat": "seat-a"
+    }
+  },
+  {
+    "command": "burnin",
+    "input": {
+      "op": "shadow-qualify",
+      "id": "q2",
+      "event_id": "shadow-15",
+      "cohort": "edge",
+      "at": 115,
+      "required": 12
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "op": "seat-stage",
+      "id": "seat-b",
+      "event_id": "shadow-16",
+      "cohort": "edge",
+      "certificate": "q2"
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "op": "drift-evaluate",
+      "id": "fence",
+      "event_id": "shadow-17",
+      "node": "node-a",
+      "window": "w1",
+      "reading": 91
+    }
+  },
+  {
+    "command": "dispatch",
+    "input": {
+      "op": "seat-admit",
+      "id": "job-b",
+      "event_id": "shadow-18",
+      "cohort": "edge",
+      "seat": "seat-b"
+    }
+  }
+]
