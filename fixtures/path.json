@@ -1,0 +1,165 @@
+[
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s1",
+      "op": "source-register",
+      "id": "time-a",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s2",
+      "op": "source-register",
+      "id": "time-b",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s3",
+      "op": "sample-record",
+      "id": "a1",
+      "source": "time-a",
+      "epoch": 1,
+      "seq": 1,
+      "low": 100,
+      "high": 104,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s4",
+      "op": "sample-record",
+      "id": "b1",
+      "source": "time-b",
+      "epoch": 1,
+      "seq": 1,
+      "low": 101,
+      "high": 103,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s5",
+      "op": "window-consensus",
+      "id": "w1",
+      "node": "node-a",
+      "at": 100,
+      "max_age": 5
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "c1",
+      "op": "node-register",
+      "id": "node-a",
+      "uid": "nuid-a",
+      "tolerance": 1
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "c2",
+      "op": "drift-evaluate",
+      "id": "d1",
+      "node": "node-a",
+      "window": "w1",
+      "reading": 102
+    }
+  },
+  {
+    "command": "lease",
+    "input": {
+      "event_id": "l1",
+      "op": "lease-issue",
+      "id": "lease-1",
+      "task": "job-1",
+      "node": "node-a",
+      "uid": "nuid-a",
+      "start": 102,
+      "expires": 103,
+      "grace": 3
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "c3",
+      "op": "drift-evaluate",
+      "id": "d2",
+      "node": "node-a",
+      "window": "w1",
+      "reading": 90
+    }
+  },
+  {
+    "command": "lease",
+    "input": {
+      "event_id": "l2",
+      "op": "execution-ack",
+      "id": "receipt-1",
+      "lease": "lease-1",
+      "uid": "nuid-a",
+      "at": 103
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s6",
+      "op": "sample-record",
+      "id": "a2",
+      "source": "time-a",
+      "epoch": 1,
+      "seq": 2,
+      "low": 106,
+      "high": 109,
+      "at": 106
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s7",
+      "op": "sample-record",
+      "id": "b2",
+      "source": "time-b",
+      "epoch": 1,
+      "seq": 2,
+      "low": 107,
+      "high": 110,
+      "at": 106
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s8",
+      "op": "window-consensus",
+      "id": "w2",
+      "node": "node-a",
+      "at": 106,
+      "max_age": 5
+    }
+  },
+  {
+    "command": "lease",
+    "input": {
+      "event_id": "l3",
+      "op": "lease-reclaim",
+      "id": "reclaim-1",
+      "lease": "lease-1",
+      "window": "w2"
+    }
+  }
+]

@@ -1,0 +1,70 @@
+[
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s1",
+      "op": "source-register",
+      "id": "time-a",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s2",
+      "op": "source-register",
+      "id": "time-b",
+      "epoch": 1
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s3",
+      "op": "sample-record",
+      "id": "a1",
+      "source": "time-a",
+      "epoch": 1,
+      "seq": 1,
+      "low": 100,
+      "high": 104,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s4",
+      "op": "sample-record",
+      "id": "b1",
+      "source": "time-b",
+      "epoch": 1,
+      "seq": 1,
+      "low": 101,
+      "high": 103,
+      "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "s5",
+      "op": "window-consensus",
+      "id": "w1",
+      "node": "node-a",
+      "at": 100,
+      "max_age": 5
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "source-f",
+      "op": "window-consensus",
+      "id": "bad-window",
+      "node": "node-x",
+      "at": 1,
+      "max_age": 2
+    }
+  }
+]
