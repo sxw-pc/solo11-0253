@@ -1,0 +1,250 @@
+[
+  {
+    "command": "swivel",
+    "input": {
+      "op": "install",
+      "event_id": "high-short-mount",
+      "unit": "high-short",
+      "winding": 7
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "issue",
+      "event_id": "high-short-before",
+      "unit": "high-short",
+      "target": 0
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "high-short-aim",
+      "unit": "high-short",
+      "steps": 1
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "issue",
+      "event_id": "high-short-after",
+      "unit": "high-short",
+      "target": 0
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "high-short-follow",
+      "unit": "high-short",
+      "steps": 2
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "receipt",
+      "event_id": "high-short-reread",
+      "id": "high-short-after"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "install",
+      "event_id": "low-short-mount",
+      "unit": "low-short",
+      "winding": -1
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "issue",
+      "event_id": "low-short-before",
+      "unit": "low-short",
+      "target": 0
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "low-short-aim",
+      "unit": "low-short",
+      "steps": 1
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "issue",
+      "event_id": "low-short-after",
+      "unit": "low-short",
+      "target": 0
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "low-short-follow",
+      "unit": "low-short",
+      "steps": 2
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "receipt",
+      "event_id": "low-short-reread",
+      "id": "low-short-after"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "install",
+      "event_id": "high-long-mount",
+      "unit": "high-long",
+      "winding": 7
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "issue",
+      "event_id": "high-long-before",
+      "unit": "high-long",
+      "target": 0
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "high-long-closed",
+      "unit": "high-long",
+      "state": "closed"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "high-long-aim",
+      "unit": "high-long",
+      "steps": -7
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "high-long-open",
+      "unit": "high-long",
+      "state": "open"
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "issue",
+      "event_id": "high-long-after",
+      "unit": "high-long",
+      "target": 0
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "high-long-follow",
+      "unit": "high-long",
+      "steps": 2
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "receipt",
+      "event_id": "high-long-reread",
+      "id": "high-long-after"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "install",
+      "event_id": "low-long-mount",
+      "unit": "low-long",
+      "winding": -1
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "issue",
+      "event_id": "low-long-before",
+      "unit": "low-long",
+      "target": 0
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "low-long-closed",
+      "unit": "low-long",
+      "state": "closed"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "low-long-aim",
+      "unit": "low-long",
+      "steps": -7
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "low-long-open",
+      "unit": "low-long",
+      "state": "open"
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "issue",
+      "event_id": "low-long-after",
+      "unit": "low-long",
+      "target": 0
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "low-long-follow",
+      "unit": "low-long",
+      "steps": 2
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "receipt",
+      "event_id": "low-long-reread",
+      "id": "low-long-after"
+    }
+  }
+]

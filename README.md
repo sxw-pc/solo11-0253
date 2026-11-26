@@ -52,3 +52,11 @@ python -m unittest discover -s tests -v
 - **时间源合议庭 → 租约执行庭**：s1/s2 对 job-1 到期下界达成一致后租约庭可追回任务；若两个来源分歧导致下界不确定则保留待裁并维持任务归属。失败分支：单来源将时间推进到过期点不能误收回仍可能有效的任务租约
 
 该仓仅实现本地业务状态与回执协议；不连接真实 Kubernetes、设备插件、时间服务或告警平台。
+
+### Local swivel with an aim-only handover receipt
+
+`python -B -m clockcourt turnpermit --db swivel.sqlite --fixture fixtures/swivel_local.json`
+executes indexed motion on four virtual devices, records completed travel, and produces aim-only
+receipts. The plant simulates cable travel stops and a cover interlock. Ordinary readouts report
+position modulo eight. The receipt is a description of the current pointing direction, and
+its name does not authorize another motion. There is no link to a physical controller.
