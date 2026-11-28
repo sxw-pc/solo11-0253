@@ -53,10 +53,26 @@ python -m unittest discover -s tests -v
 
 该仓仅实现本地业务状态与回执协议；不连接真实 Kubernetes、设备插件、时间服务或告警平台。
 
-### Local swivel with an aim-only handover receipt
+### Local swivel with aim-only and continuation handover receipts
 
 `python -B -m clockcourt turnpermit --db swivel.sqlite --fixture fixtures/swivel_local.json`
-executes indexed motion on four virtual devices, records completed travel, and produces aim-only
-receipts. The plant simulates cable travel stops and a cover interlock. Ordinary readouts report
-position modulo eight. The receipt is a description of the current pointing direction, and
-its name does not authorize another motion. There is no link to a physical controller.
+executes indexed motion on virtual devices, records completed travel, and produces two kinds
+of handover tickets. The plant simulates cable travel stops and a cover interlock. Ordinary
+readouts report position modulo eight. There is no link to a physical controller.
+
+- **Aim-only ticket (`op: issue`)**: a description of the current pointing direction
+  (`aim_pending` / `aim_ready`). Its name never authorizes another motion: an open `+1`
+  arrival at detent 0 may still rest at cable position 8, so the next `+2` jog cannot be
+  granted from this ticket alone.
+- **Continuation ticket (`op: continue`)**: issued only when the requested post-handover jog
+  is executable for *every* cable position still compatible with the public readouts and the
+  same unit's continuously confirmed movement receipts. The office never reads installation
+  truth; it reconstructs the candidate set from detents plus the actual `applied` travel and
+  stop facts. A closed-cover `-7` detour removes the winding-8 candidate and redeems a
+  `continue_ready` ticket; a later closed `+8` loop that returns to the same detent
+  reintroduces winding 8, so the old ticket stays on file but the new one is withheld; a
+  partially executed request (asked `-8`, really `-7`) is judged from the applied travel and
+  confirmed stop, never from the planned steps. Tickets persist in
+  `swivel_continue_permits` and are read back with `op: receipt`; `replay` rebuilds every
+  table from the event ledger.
+

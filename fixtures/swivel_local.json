@@ -36,6 +36,16 @@
     }
   },
   {
+    "command": "turnpermit",
+    "input": {
+      "op": "continue",
+      "event_id": "high-short-continue",
+      "unit": "high-short",
+      "target": 0,
+      "steps": 2
+    }
+  },
+  {
     "command": "swivel",
     "input": {
       "op": "jog",
@@ -86,6 +96,16 @@
       "event_id": "low-short-after",
       "unit": "low-short",
       "target": 0
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "continue",
+      "event_id": "low-short-continue",
+      "unit": "low-short",
+      "target": 0,
+      "steps": 2
     }
   },
   {
@@ -160,6 +180,16 @@
     }
   },
   {
+    "command": "turnpermit",
+    "input": {
+      "op": "continue",
+      "event_id": "high-long-continue",
+      "unit": "high-long",
+      "target": 0,
+      "steps": 2
+    }
+  },
+  {
     "command": "swivel",
     "input": {
       "op": "jog",
@@ -174,6 +204,14 @@
       "op": "receipt",
       "event_id": "high-long-reread",
       "id": "high-long-after"
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "receipt",
+      "event_id": "high-long-continue-reread",
+      "id": "high-long-continue"
     }
   },
   {
@@ -231,6 +269,16 @@
     }
   },
   {
+    "command": "turnpermit",
+    "input": {
+      "op": "continue",
+      "event_id": "low-long-continue",
+      "unit": "low-long",
+      "target": 0,
+      "steps": 2
+    }
+  },
+  {
     "command": "swivel",
     "input": {
       "op": "jog",
@@ -245,6 +293,151 @@
       "op": "receipt",
       "event_id": "low-long-reread",
       "id": "low-long-after"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "install",
+      "event_id": "high-stale-mount",
+      "unit": "high-stale",
+      "winding": 7
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "high-stale-closed",
+      "unit": "high-stale",
+      "state": "closed"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "high-stale-leg-one",
+      "unit": "high-stale",
+      "steps": -7
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "high-stale-open-one",
+      "unit": "high-stale",
+      "state": "open"
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "continue",
+      "event_id": "high-stale-continue-one",
+      "unit": "high-stale",
+      "target": 0,
+      "steps": 2
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "high-stale-closed-two",
+      "unit": "high-stale",
+      "state": "closed"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "high-stale-loop",
+      "unit": "high-stale",
+      "steps": 8
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "high-stale-open-two",
+      "unit": "high-stale",
+      "state": "open"
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "continue",
+      "event_id": "high-stale-continue-two",
+      "unit": "high-stale",
+      "target": 0,
+      "steps": 2
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "receipt",
+      "event_id": "high-stale-old-reread",
+      "id": "high-stale-continue-one"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "install",
+      "event_id": "low-partial-mount",
+      "unit": "low-partial",
+      "winding": -1
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "low-partial-closed",
+      "unit": "low-partial",
+      "state": "closed"
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "jog",
+      "event_id": "low-partial-blocked",
+      "unit": "low-partial",
+      "steps": -8
+    }
+  },
+  {
+    "command": "swivel",
+    "input": {
+      "op": "cover",
+      "event_id": "low-partial-open",
+      "unit": "low-partial",
+      "state": "open"
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "continue",
+      "event_id": "low-partial-continue",
+      "unit": "low-partial",
+      "target": 0,
+      "steps": 2
+    }
+  },
+  {
+    "command": "turnpermit",
+    "input": {
+      "op": "receipt",
+      "event_id": "low-partial-continue-reread",
+      "id": "low-partial-continue"
     }
   }
 ]

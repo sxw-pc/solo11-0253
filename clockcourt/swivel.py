@@ -18,20 +18,40 @@ CABLE_MAX = 8
 OPEN_ARC = {7, 0, 1, 2}
 
 
+def step_legal(cover, winding):
+    """One landing position is legal only inside the cable run and, while open,
+    inside the cover-interlocked detent arc."""
+    if not CABLE_MIN <= winding <= CABLE_MAX:
+        return False
+    if cover == 'open' and winding % PERIOD not in OPEN_ARC:
+        return False
+    return True
+
+
+def simulate(cover, start, steps):
+    """Replay a jog request against a candidate winding using plant rules only.
+
+    Returns (applied, end_winding, blocked). ``blocked`` is True exactly when a
+    planned step was refused by the cable limit or the open-cover interlock.
+    """
+    direction = 1 if steps > 0 else -1
+    winding = start
+    blocked = False
+    for _ in range(abs(steps)):
+        next_winding = winding + direction
+        if not step_legal(cover, next_winding):
+            blocked = True
+            break
+        winding = next_winding
+    return winding - start, winding, blocked
+
+
 def jog(db, event, plant, prior):
     steps = event['steps']
     if type(steps) is not int or not 0 < abs(steps) <= PERIOD:
         return {'decision': 'invalid_motion'}
-    direction = 1 if steps > 0 else -1
-    start = winding = plant['winding']
-    for _ in range(abs(steps)):
-        next_winding = winding + direction
-        if not CABLE_MIN <= next_winding <= CABLE_MAX:
-            break
-        if plant['cover'] == 'open' and next_winding % PERIOD not in OPEN_ARC:
-            break
-        winding = next_winding
-    applied = winding - start
+    start = plant['winding']
+    applied, winding, _ = simulate(plant['cover'], start, steps)
     detent = winding % PERIOD
     revision = prior['revision'] + 1
     db.execute('UPDATE swivel_plant SET winding=? WHERE unit=?', (winding, event['unit']))
