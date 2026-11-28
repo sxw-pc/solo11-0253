@@ -1,0 +1,260 @@
+[
+  {
+    "command": "source",
+    "input": {"event_id": "mt-s1", "op": "source-register", "id": "time-a", "epoch": 1}
+  },
+  {
+    "command": "source",
+    "input": {"event_id": "mt-s2", "op": "source-register", "id": "time-b", "epoch": 1}
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "mt-s3", "op": "sample-record", "id": "mt-a1", "source": "time-a",
+      "epoch": 1, "seq": 1, "low": 100, "high": 120, "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "mt-s4", "op": "sample-record", "id": "mt-b1", "source": "time-b",
+      "epoch": 1, "seq": 1, "low": 100, "high": 120, "at": 100
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "mt-s5", "op": "window-consensus", "id": "w1", "node": "node-a",
+      "at": 100, "max_age": 50
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "mt-c1", "op": "node-register", "id": "node-a",
+      "uid": "nuid-a", "tolerance": 5
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "mt-c2", "op": "drift-evaluate", "id": "mt-d1",
+      "node": "node-a", "window": "w1", "reading": 102
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-allow-1", "op": "maintenance-allowance", "id": "al-measured",
+      "node": "node-a", "policy": "measured", "ticks": 12, "at": 102
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-allow-2", "op": "maintenance-allowance", "id": "al-assured",
+      "node": "node-a", "policy": "assured", "ticks": 8, "at": 102
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m1", "op": "maintenance-claim", "id": "m1", "allowance": "al-measured",
+      "nominal_begin": 102, "nominal_end": 106, "recorder": "recorder-1", "at": 106,
+      "trajectories": [{"begin": 102, "end": 106, "offset_group": null}]
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m1a", "op": "maintenance-claim", "id": "m1-assured", "allowance": "al-assured",
+      "nominal_begin": 102, "nominal_end": 106, "recorder": "recorder-1", "at": 106,
+      "trajectories": [{"begin": 102, "end": 106, "offset_group": null}]
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m2", "op": "maintenance-claim", "id": "m2", "allowance": "al-measured",
+      "nominal_begin": 106, "nominal_end": 110, "recorder": "recorder-2", "at": 110,
+      "trajectories": [
+        {"begin": 104, "end": 108, "offset_group": "g-b"},
+        {"begin": 106, "end": 110, "offset_group": "g-b"}
+      ]
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m2a", "op": "maintenance-claim", "id": "m2-assured", "allowance": "al-assured",
+      "nominal_begin": 106, "nominal_end": 110, "recorder": "recorder-2", "at": 110,
+      "trajectories": [
+        {"begin": 104, "end": 108, "offset_group": "g-b"},
+        {"begin": 106, "end": 110, "offset_group": "g-b"}
+      ]
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m3b", "op": "maintenance-claim", "id": "m2-crew-b",
+      "allowance": "al-measured", "nominal_begin": 106, "nominal_end": 110,
+      "recorder": "recorder-3", "at": 110,
+      "trajectories": [
+        {"begin": 104, "end": 108, "offset_group": "g-b"},
+        {"begin": 106, "end": 110, "offset_group": "g-b"}
+      ]
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m4-bad", "op": "maintenance-claim", "id": "m4-bad",
+      "allowance": "al-measured", "nominal_begin": 130, "nominal_end": 134,
+      "recorder": "recorder-4", "at": 130,
+      "trajectories": [
+        {"begin": 130, "end": 134, "offset_group": "g-suspect"},
+        {"begin": 128, "end": 134, "offset_group": "g-suspect"}
+      ]
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m4", "op": "maintenance-claim", "id": "m4",
+      "allowance": "al-measured", "nominal_begin": 130, "nominal_end": 134,
+      "recorder": "recorder-4", "at": 130,
+      "trajectories": [
+        {"begin": 130, "end": 134, "offset_group": "g-suspect"},
+        {"begin": 128, "end": 132, "offset_group": "g-suspect"}
+      ]
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "mt-fence", "op": "drift-evaluate", "id": "mt-d2",
+      "node": "node-a", "window": "w1", "reading": 87
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m5-while-fenced", "op": "maintenance-claim", "id": "m5",
+      "allowance": "al-measured", "nominal_begin": 150, "nominal_end": 154,
+      "recorder": "recorder-2", "at": 150,
+      "trajectories": [
+        {"begin": 150, "end": 154, "offset_group": null},
+        {"begin": 148, "end": 152, "offset_group": null}
+      ]
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "mt-s6", "op": "sample-record", "id": "mt-a2", "source": "time-a",
+      "epoch": 1, "seq": 2, "low": 121, "high": 140, "at": 121
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "mt-s7", "op": "sample-record", "id": "mt-b2", "source": "time-b",
+      "epoch": 1, "seq": 2, "low": 122, "high": 140, "at": 121
+    }
+  },
+  {
+    "command": "source",
+    "input": {
+      "event_id": "mt-s8", "op": "window-consensus", "id": "w2", "node": "node-a",
+      "at": 122, "max_age": 50
+    }
+  },
+  {
+    "command": "clock",
+    "input": {
+      "event_id": "mt-recover", "op": "epoch-recover", "id": "mt-r1",
+      "node": "node-a", "window": "w2", "reading": 123, "max_age": 50
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m5", "op": "maintenance-claim", "id": "m5",
+      "allowance": "al-measured", "nominal_begin": 150, "nominal_end": 154,
+      "recorder": "recorder-2", "at": 150,
+      "trajectories": [
+        {"begin": 150, "end": 154, "offset_group": null},
+        {"begin": 148, "end": 152, "offset_group": null}
+      ]
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-jm2", "op": "maintenance-joint-measure", "id": "jm-m2",
+      "allowance": "al-measured", "segment": "m2", "begin": 104, "end": 108,
+      "recorder_a": "recorder-2", "recorder_b": "recorder-3", "at": 112
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-jm2-assured", "op": "maintenance-joint-measure", "id": "jm-m2a",
+      "allowance": "al-assured", "segment": "m2-assured", "begin": 104, "end": 108,
+      "recorder_a": "recorder-2", "recorder_b": "recorder-3", "at": 112
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-carry-measured", "op": "maintenance-carry", "id": "carry-1",
+      "allowance": "al-measured", "ticks": 2, "at": 113
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-carry-assured", "op": "maintenance-carry", "id": "carry-2",
+      "allowance": "al-assured", "ticks": 2, "at": 113
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-m6", "op": "maintenance-claim", "id": "m6",
+      "allowance": "al-assured", "nominal_begin": 160, "nominal_end": 162,
+      "recorder": "recorder-1", "at": 160,
+      "trajectories": [{"begin": 160, "end": 162, "offset_group": null}]
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-release-no-evidence", "op": "maintenance-reserve-release",
+      "id": "rel-0", "allowance": "al-assured", "replacement_evidence": null, "at": 114
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-release", "op": "maintenance-reserve-release", "id": "rel-1",
+      "allowance": "al-assured",
+      "replacement_evidence": "backup-recorder-deposition-7", "at": 115
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-inspect-measured", "op": "maintenance-inspect",
+      "id": "insp-1", "allowance": "al-measured"
+    }
+  },
+  {
+    "command": "maintenance",
+    "input": {
+      "event_id": "mt-inspect-assured", "op": "maintenance-inspect",
+      "id": "insp-2", "allowance": "al-assured"
+    }
+  }
+]

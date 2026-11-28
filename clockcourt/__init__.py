@@ -9,3 +9,6 @@ MODULES.update(timeline=timeline, exposure=exposure, calibration=calibration)
 
 from . import window_budget, telemetry
 MODULES.update(window_budget=window_budget, telemetry=telemetry)
+
+from . import maintenance
+MODULES.update(maintenance=maintenance)

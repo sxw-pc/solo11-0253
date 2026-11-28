@@ -58,3 +58,20 @@ python -m unittest discover -s tests -v
 A finished shadow lease can qualify its cohort for a one-use dispatch seat. Fencing the run generation prevents future admission. Run `python -B -m clockcourt burnin --db shadow.sqlite --fixture fixtures/shadow-dispatch.json` followed by `python -B -m clockcourt replay --db shadow.sqlite`.
 
 `python -B -m clockcourt timeline --fixture fixtures/trace-and-bench.json --db trace.sqlite` exercises trace translation, exposure measurements and bench consumption, including source revocation.
+
+## 跨代维护额度账（maintenance）
+
+`window_budget` 的 legacy `blackout-charge` 保持原样；跨拨钟的维护入账走独立的 append-only 额度账 `clockcourt/maintenance.py`，二者表与裁定互不影响。
+
+入口：`python -B -m clockcourt maintenance --db maintenance.sqlite --fixture fixtures/maintenance-ledger.json`，随后 `python -B -m clockcourt replay --db maintenance.sqlite`。
+
+业务规则：
+
+1. **候选轨迹与最坏并集**：一段维护携带若干仍合法的物理轨迹（半开整数区间）。可消费余额按所有合法世界上的**最坏占用并集**预留，因此只有在每条仍合法的回拨轨迹上都能兑现的额度才允许承诺或结转。
+2. **同物理区间只扣一次**：并集天然去重；同时到场、落在相同物理区间的第二班组记为 `corroborated` 佐证，边际占用为 0，不重复扣。
+3. **共享校时偏移组**：同一可疑偏移是一个未知量。同组段落在任一可行世界必须取一致 delta，组域取交集；由单段极值拼出、无法同时成立的最大跨度在入账时即判 `maintenance_trajectory_infeasible`。联合实测 settle 一个段后，同组其他段隐含不同 delta 的轨迹同步修剪。
+4. **实结转与更正交易**：联合实测只追加 `correction` 负行释放余量，历史 `provisional` 占用行不改写；手工更正受历史占用上限约束。`measured` 合同把真实余量 `carried` 给下一班；`assured` 合同在备份信任根缺失时把余量留作原账 `reserve` 责任，只有可替代信任根的证据到位才经 `reserve-release` 转出。
+5. **跨代不混并**：名义标签相同但物理区间不同的跨代证据按独立段入账，只有时间轴上相同的物理区间才允许合并。
+6. **重放无重复**：事件幂等由 events 台账保证，段 id 重复由模块层拦截；空库重放逐表核验确定一致。
+
+范围限定同一节点、最多六段维护、有限整数偏移。
