@@ -1,0 +1,102 @@
+[
+  {
+    "command": "probe",
+    "input": {"event_id": "met-profile-2", "op": "profile", "timer": "cadence-met", "tick": 2, "marker": "A", "cooldown": 2}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "met-profile-4", "op": "profile", "timer": "cadence-met", "tick": 4, "marker": "B", "cooldown": 5}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "met-profile-5", "op": "profile", "timer": "cadence-met", "tick": 5, "marker": "C", "cooldown": 3}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "met-profile-6", "op": "profile", "timer": "cadence-met", "tick": 6, "marker": "D", "cooldown": 2}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "met-profile-8", "op": "profile", "timer": "cadence-met", "tick": 8, "marker": "E", "cooldown": 2}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "iso-profile-2", "op": "profile", "timer": "cadence-iso", "tick": 2, "marker": "A", "cooldown": 2}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "iso-profile-4", "op": "profile", "timer": "cadence-iso", "tick": 4, "marker": "B", "cooldown": 5}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "iso-profile-5", "op": "profile", "timer": "cadence-iso", "tick": 5, "marker": "C", "cooldown": 3}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "iso-profile-6", "op": "profile", "timer": "cadence-iso", "tick": 6, "marker": "D", "cooldown": 2}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "iso-profile-8", "op": "profile", "timer": "cadence-iso", "tick": 8, "marker": "E", "cooldown": 2}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "short-profile-2", "op": "profile", "timer": "cadence-short", "tick": 2, "marker": "A", "cooldown": 2}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "short-profile-4", "op": "profile", "timer": "cadence-short", "tick": 4, "marker": "B", "cooldown": 5}
+  },
+  {
+    "command": "probe",
+    "input": {"event_id": "short-profile-8", "op": "profile", "timer": "cadence-short", "tick": 8, "marker": "E", "cooldown": 2}
+  },
+  {
+    "command": "divider",
+    "input": {"event_id": "met-reload-0", "op": "reload", "timer": "cadence-met", "stride": 2, "revision": 0}
+  },
+  {
+    "command": "divider",
+    "input": {"event_id": "iso-reload-0", "op": "reload", "timer": "cadence-iso", "stride": 2, "revision": 0}
+  },
+  {
+    "command": "divider",
+    "input": {"event_id": "short-reload-0", "op": "reload", "timer": "cadence-short", "stride": 2, "revision": 0}
+  },
+  {
+    "command": "cadence_order",
+    "input": {"event_id": "met-order", "op": "order-open", "id": "met-order", "timer": "cadence-met", "contract": "near-equal-beat", "pulses": 3, "first_tick": 2, "last_tick": 8, "revision": 1}
+  },
+  {
+    "command": "cadence_order",
+    "input": {"event_id": "met-advance-0", "op": "order-advance", "id": "met-order", "step": 0}
+  },
+  {
+    "command": "cadence_order",
+    "input": {"event_id": "met-advance-1", "op": "order-advance", "id": "met-order", "step": 1}
+  },
+  {
+    "command": "cadence_order",
+    "input": {"event_id": "met-advance-2", "op": "order-advance", "id": "met-order", "step": 2}
+  },
+  {
+    "command": "cadence_order",
+    "input": {"event_id": "iso-order", "op": "order-open", "id": "iso-order", "timer": "cadence-iso", "contract": "isolation", "pulses": 3, "first_tick": 2, "last_tick": 8, "revision": 1}
+  },
+  {
+    "command": "cadence_order",
+    "input": {"event_id": "iso-advance-0", "op": "order-advance", "id": "iso-order", "step": 0}
+  },
+  {
+    "command": "cadence_order",
+    "input": {"event_id": "iso-advance-1", "op": "order-advance", "id": "iso-order", "step": 1}
+  },
+  {
+    "command": "cadence_order",
+    "input": {"event_id": "iso-advance-2", "op": "order-advance", "id": "iso-order", "step": 2}
+  },
+  {
+    "command": "cadence_order",
+    "input": {"event_id": "short-order", "op": "order-open", "id": "short-order", "timer": "cadence-short", "contract": "near-equal-beat", "pulses": 3, "first_tick": 2, "last_tick": 8, "revision": 1}
+  }
+]

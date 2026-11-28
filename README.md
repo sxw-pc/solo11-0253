@@ -22,6 +22,18 @@
 
 入口：`python -m clockcourt lease --db state.sqlite --fixture fixtures/lease_normal.json`。
 
+### 校准班表庭（cadence_order）
+
+值班员按单独提交的授权合同开一班三次实体脉冲的取样班。开台时只读地枚举步长 2/3/4 的完整脉冲链，联合检验每次采样引出的真实冷却等待、剩余脉冲、合同间隔上限与禁刻；找不到在原许可内取齐三张回执的路线时，整班带理由退回且不发任何脉冲。批准后每次 `order-advance` 按台账台号与修订实发一次脉冲并立即实取一张回执，留存样本号、时刻与值。分频器被其他用户推进或改版时，班表在再次推进前停止，交还已有回执与剩余授权，不借用外部脉冲续班。持久化：cadence_orders,cadence_receipts 保存班表状态、计划与实测回执；实体脉冲与样本仍分别落入 bench_pulses,bench_samples。
+
+两份合同（由操作员单独提交，计算中不自动切换）：
+
+- `near-equal-beat`（计量组近等拍授权）：正式样本间隔最多三刻，交回 2/5/8 的 A/C/E；6 点路线含四刻空档，整组不可交付。
+- `isolation`（污染排查组台架授权）：第 5 刻禁止任何实体脉冲，接受四刻间隔，交回 2/6/8 的 A/D/E。
+
+入口：`python -m clockcourt cadence_order --db state.sqlite --fixture fixtures/cadence_orders.json`。
+
+
 ## 首版业务能力
 
 1. **时间源登记**：时间源登记 的独立裁定：来源身份和权重域必须可追溯才参加合议。失败边界：时间源登记 的异常输入或迟到事实：相同名称的新证书不继承可信状态
