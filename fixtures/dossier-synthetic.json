@@ -1,0 +1,32 @@
+{
+  "quota": 10,
+  "hard_cap": 15,
+  "roots": [
+    {"id": "A", "generation": 1}
+  ],
+  "slices": [
+    {"id": "P", "kind": "original", "independent": false, "root": "A",
+     "payload_hex": "0064000c", "marks": [["pb", "begin"]]},
+    {"id": "Q", "kind": "diff", "independent": false, "root": "A", "base_mark": "pb",
+     "payload_hex": "05", "marks": [["qe", "end"]]},
+    {"id": "R", "kind": "original", "independent": false, "root": "A",
+     "payload_hex": "0064000c", "marks": [["rb", "begin"]]},
+    {"id": "S", "kind": "diff", "independent": false, "root": "A", "base_mark": "rb",
+     "payload_hex": "05", "marks": [["se", "end"]]},
+    {"id": "K", "kind": "complete", "independent": true, "root": null,
+     "payload_hex": "0064000069050c",
+     "marks": [["kb", "begin"], ["ke", "end"]]},
+    {"id": "S6", "kind": "complete", "independent": true, "root": null,
+     "payload_hex": "006400690c05",
+     "marks": [["s6b", "begin"], ["s6e", "end"]]},
+    {"id": "RI", "kind": "diff", "independent": true, "root": null,
+     "payload_hex": "05", "marks": [["rie", "end"]]},
+    {"id": "S2", "kind": "complete", "independent": true, "root": null,
+     "payload_hex": "6405",
+     "marks": [["s2b", "begin"], ["s2e", "end"]]}
+  ],
+  "questions": [
+    {"id": "q1", "device": "dev-pq", "begin_mark": "pb", "end_mark": "qe", "expected": 5},
+    {"id": "q2", "device": "dev-rs", "begin_mark": "rb", "end_mark": "se", "expected": 5}
+  ]
+}

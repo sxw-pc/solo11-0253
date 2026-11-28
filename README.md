@@ -58,3 +58,35 @@ python -m unittest discover -s tests -v
 A finished shadow lease can qualify its cohort for a one-use dispatch seat. Fencing the run generation prevents future admission. Run `python -B -m clockcourt burnin --db shadow.sqlite --fixture fixtures/shadow-dispatch.json` followed by `python -B -m clockcourt replay --db shadow.sqlite`.
 
 `python -B -m clockcourt timeline --fixture fixtures/trace-and-bench.json --db trace.sqlite` exercises trace translation, exposure measurements and bench consumption, including source revocation.
+
+## 可回放超时证据调查卷（dossier）
+
+调查机要带走一份接收端可从零解码、可自行回放的超时证据。`clockcourt/dossier.py` 把时源根（含代际）、原片、差分、独立完整片、持续时间询问与撤销记录封进单个自描述二进制文件（魔数 `CKDV`，每条记录带 CRC32）。合成演练限定两问、8 片、单片负载不超过 15 字节，实交负载受接收额度（默认 10 字节）硬约束。
+
+片模型：
+
+- **原片 original（4B）**：绑定时源根与代际，承载一个 begin/end 标记的映射时刻。
+- **差分 diff（1B 有符号 delta）**：引用同代基片标记，时刻 = 基片时刻 + delta。
+- **完整片 complete（独立时源，2/6/7B）**：自带时序基片，不引用任何时源根，撤销根 A 后仍可读。
+
+语义保证：
+
+- 一次根撤销是卷内追加记录；同一次读取同时裁定所有受影响原片与差分，不能按文件数假装独立。
+- 只有在同一套时序与基片解释下能连续读出的区间才标记 `answered`；引用缺失或旧代基片的差分在严格编卷时被拒（`DossierStaleReference`），宽容写入后读卷判 `stale_reference`，或在交付前换成独立可用表示。
+- 零负载的"假定索引"不得入卷；规划器对剩余字节能否装下回答第二问所需的完整表示做硬性可行性判断，而不是只交一个索引。
+- 持续时间判定复用 exposure-close 语义：同设备、begin/end 种类正确、end 不早于 begin，跨度为映射时刻之差（本合成数据为 5）。
+
+三份合同（素材见 `fixtures/dossier-synthetic.json`）：
+
+1. **即时全卷交接**：原图 P/Q/R/S 共 4+1+4+1=10 字节，两问立即回答；撤销 A 后两问同时 `root_revoked`。
+2. **首问离线保全**：独立 7 字节替代块 K 可重建第一问并抗 A 撤销；剩余 3 字节装不下第二问所需的 6+1=7 字节表示，第二问明确 `question_pending`。
+3. **独立刻度全保**：K(7)+独立 S(2)+独立差分 R(1)=10 字节，撤销 A 后两问仍各答 5。
+
+入口与验收：
+
+```sh
+python -B -m clockcourt dossier --fixture fixtures/dossier-synthetic.json --out dossiers
+python -B -m unittest discover -s tests -v
+```
+
+`dossier` 命令生成五份卷（含两个撤销视图）；接收器用 `read_dossier` 直接打开生成文件，比较两问数值、实交字节长度并重放原跨度。

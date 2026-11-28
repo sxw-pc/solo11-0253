@@ -5,14 +5,19 @@ from . import MODULES
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('command',choices=[*MODULES,'demo','replay','report'])
+    p.add_argument('command',choices=[*MODULES,'demo','replay','report','dossier'])
     p.add_argument('--db',default='demo.sqlite')
     p.add_argument('--fixture')
     p.add_argument('--op')
     p.add_argument('--input')
+    p.add_argument('--out',default='dossiers')
     a=p.parse_args()
     if a.command=='replay':
         result=replay(a.db)
+    elif a.command=='dossier':
+        from . import dossier
+        if not a.fixture:p.error('dossier requires --fixture')
+        result=dossier.demo(a.fixture,a.out)
     else:
         db=connect(a.db)
         if a.command=='report':result=rows(db,'SELECT * FROM events ORDER BY seq')
