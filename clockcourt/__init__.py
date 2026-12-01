@@ -12,3 +12,6 @@ MODULES.update(window_budget=window_budget, telemetry=telemetry)
 
 from . import oscillator, energy
 MODULES.update(oscillator=oscillator, energy=energy)
+
+from . import phasectl
+MODULES.update(phasectl=phasectl)

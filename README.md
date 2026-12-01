@@ -58,3 +58,36 @@ python -m unittest discover -s tests -v
 A finished shadow lease can qualify its cohort for a one-use dispatch seat. Fencing the run generation prevents future admission. Run `python -B -m clockcourt burnin --db shadow.sqlite --fixture fixtures/shadow-dispatch.json` followed by `python -B -m clockcourt replay --db shadow.sqlite`.
 
 `python -B -m clockcourt timeline --fixture fixtures/trace-and-bench.json --db trace.sqlite` exercises trace translation, exposure measurements and bench consumption, including source revocation.
+
+## 双时钟调相庭（本地双时钟调相控制）
+
+两台给同一服务授时的模拟时钟 A、B 起始真实相位 (0,0)、靶点 (2,2)，任一步落库后仍在线设备的相位差绝对值不得超过 1；全程限两台设备、12 个动作。该子系统只在本地运行（标准库 + SQLite + 合成夹具），不连接真实设备。
+
+核心原则：**变更能否实施看实际执行器的逐步时序，不看最终数值**。
+
+- `clockcourt/phase_actuator.py` 是模拟执行器夹具运行时：`pa_devices` 保存真实落点/供时/链路/操作员代际，`pa_moves` 是每步真实落库的执行器时序（含真实 from/to 与回执命运），`pa_timeline` 是有序物理事件流。每步可声明落库后 `ack_lost`（已落库但回执丢失）、`offline_after`（落库后失联）或 `generation_after`（落库后代际改变并围栏节点）。
+- `clockcourt/phasectl.py` 提供合同、证据注释规划器与逐步闸门：每个候选步都按执行器**真实相位**校验在线差上限、靶点不越界、授权步长；规划输出带每步前后相位与最大在线差证据，无解时给出 `no_legal_first_step` 不可行说明，绝不输出无法逐步执行的计划。
+- `clockcourt/phase_drill.py` 是闭环编排：每步先取规划首动作，凭确认回执推进；回执未达时先 `phase-readback` 再 `phase-reconcile`，按执行器真实位置把未决动作判为 `physically_executed`/`not_executed`/`indistinguishable`；物理结果当时无法区分即阻塞，不推出未证实安全的下一步。节点代际围栏后拒绝旧操作员会话（`move_denied_stale_operator`/`move_denied_node_generation`），经时钟庭恢复可信代际后用 `phase-handover` 把已真实执行的相位移交新操作员。
+
+两份合同的实际区别直接落表：
+
+- **不停钟合同 `no_stop`**：A/B 全程在线，执行已确认的交替步法（夹具中为 A+1,B+1,A+1,B+1），`phase_stop_intervals` 为空。
+- **短暂停钟合同 `short_stop`**：A 有一段非零真实停供区间，区间内允许授权刻度跳步（A+2、B+2 的两步操作），重新供时前 `phase-verify` 确认两台真实落点并由 `phase-supply-resume` 复验在线差，随后恢复双时钟。
+
+运行全部演练盘（含丢失确认双盘、大小 2 不可行盘、失联/换代分步恢复、不可区分阻塞）：
+
+```sh
+python -B -m clockcourt phase-drill --fixture fixtures/phase-drills.json --db phase-drill.sqlite
+python -B -m clockcourt replay --db phase-drill.sqlite
+python -B -m clockcourt phase-report --db phase-drill.sqlite --run-id drill-stop
+```
+
+线性可重放事件夹具（与其他 fixture 同为 `{command,input}` 事件流，覆盖不停钟、短暂停钟、换代移交三段）：
+
+```sh
+python -B -m clockcourt phasectl --fixture fixtures/phase-alignment.json --db phase-alignment.sqlite
+python -B -m clockcourt replay --db phase-alignment.sqlite
+python -B -m unittest tests.test_phase_control -v
+```
+
+验收可直接读 `pa_moves`/`pa_timeline`（执行器时序）、`clock_epochs` 与 `phase_actions.node_epoch`（节点许可）、`phase_stop_intervals`（两份合同的实际停供区别）、`phase_plans.reason`（不可行说明）、`phase_reconciliations`/`phase_handovers`（分步恢复与移交），并以 `replay` 逐表核验。回归见 `tests/test_phase_control.py`。

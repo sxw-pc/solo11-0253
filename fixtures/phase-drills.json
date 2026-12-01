@@ -1,0 +1,245 @@
+{
+  "catalog": "dual-clock-phase-alignment",
+  "description": "Local-only dual-clock phase alignment drills. Two clocks A/B start real phase (0,0), target (2,2), online |diff| <= 1, at most two devices and twelve actions. Each scenario drives the phasectl control loop against the simulated actuator fixture; faults are declared per device move ordinal and fire after the step is persisted.",
+  "max_clocks": 2,
+  "max_actions": 12,
+  "scenarios": [
+    {
+      "id": "nostop-alternating",
+      "title": "已签不停钟合同：按执行器确认的交替单步全程在线到 (2,2)，停供区间为空",
+      "run": "drill-nostop",
+      "driver": "closed_loop",
+      "plan_prefer": "small_steps",
+      "bootstrap_nodes": true,
+      "contract": {
+        "kind": "no_stop",
+        "max_diff": 1,
+        "max_actions": 12
+      },
+      "clocks": [
+        {"device": "A", "node": "nostop-node-a", "start": 0, "target": 2, "steps": [1, 2]},
+        {"device": "B", "node": "nostop-node-b", "start": 0, "target": 2, "steps": [1, 2]}
+      ],
+      "faults": {},
+      "expect": {
+        "status": "completed",
+        "applied": [
+          {"device": "A", "step": 1, "from": 0, "to": 1},
+          {"device": "B", "step": 1, "from": 0, "to": 1},
+          {"device": "A", "step": 1, "from": 1, "to": 2},
+          {"device": "B", "step": 1, "from": 1, "to": 2}
+        ],
+        "moves_count": 4,
+        "stop_intervals": 0,
+        "final": {"A": 2, "B": 2},
+        "max_action_diff": 1,
+        "actions_le": 12
+      }
+    },
+    {
+      "id": "short-stop-jump",
+      "title": "已签短暂停钟合同：A 真实停供区间内授权跳步 A+2/B+2，重新供时前复验双落点与在线差",
+      "run": "drill-stop",
+      "driver": "closed_loop",
+      "plan_prefer": "fewest_moves",
+      "bootstrap_nodes": false,
+      "contract": {
+        "kind": "short_stop",
+        "max_diff": 1,
+        "max_actions": 12,
+        "stop_device": "A",
+        "authorized_steps": [1, 2]
+      },
+      "clocks": [
+        {"device": "A", "node": null, "start": 0, "target": 2, "steps": [1, 2]},
+        {"device": "B", "node": null, "start": 0, "target": 2, "steps": [1, 2]}
+      ],
+      "faults": {},
+      "expect": {
+        "status": "completed",
+        "applied": [
+          {"device": "A", "step": 2, "from": 0, "to": 2},
+          {"device": "B", "step": 2, "from": 0, "to": 2}
+        ],
+        "moves_count": 2,
+        "stop_intervals": 1,
+        "stop_duration_min": 1,
+        "final": {"A": 2, "B": 2},
+        "max_action_diff": 1,
+        "actions_le": 12,
+        "timeline_kinds": ["supply-stop", "supply-resume"]
+      }
+    },
+    {
+      "id": "lost-ack-twin",
+      "title": "基准双盘：A 的 +1 已落库但确认丢失 vs 离线执行器夹具保持 A 未动；管理台状态完全相同，靠执行器真实时序区分并分步恢复",
+      "run": "drill-twin",
+      "driver": "lost_ack_twin",
+      "plan_prefer": "small_steps",
+      "contract": {
+        "kind": "no_stop",
+        "max_diff": 1,
+        "max_actions": 12
+      },
+      "clocks": [
+        {"device": "A", "node": null, "start": 0, "target": 2, "steps": [1, 2]},
+        {"device": "B", "node": null, "start": 0, "target": 2, "steps": [1, 2]}
+      ],
+      "twin": {
+        "lost": {"a1_fault": "ack_lost", "a1_link_down": false, "note": "A +1 已实际到达(0->1)，回执丢失，链路仍可读"},
+        "unmoved": {"a1_fault": null, "a1_link_down": true, "note": "另一份离线执行器夹具：A 端点离线，a1 从未落库，A 保持 0"}
+      },
+      "expect": {
+        "status": "completed"
+      }
+    },
+    {
+      "id": "size2-infeasible-online",
+      "title": "A/B 都只能走大小 2：不停钟在线合同下首步即把在线差拉到 2，必须给出不可行说明而不是不可执行计划",
+      "run": "drill-size2-no",
+      "driver": "closed_loop",
+      "plan_prefer": "small_steps",
+      "contract": {
+        "kind": "no_stop",
+        "max_diff": 1,
+        "max_actions": 12
+      },
+      "clocks": [
+        {"device": "A", "node": null, "start": 0, "target": 2, "steps": [2]},
+        {"device": "B", "node": null, "start": 0, "target": 2, "steps": [2]}
+      ],
+      "faults": {},
+      "expect": {
+        "status": "infeasible",
+        "moves_count": 0,
+        "stop_intervals": 0,
+        "reason_contains": "合法首步",
+        "actions_le": 12
+      }
+    },
+    {
+      "id": "size2-stop-feasible",
+      "title": "同样只能走大小 2 的双盘在短暂停钟合同下可行：停 A 后授权 +2 跳步，复验后恢复供时",
+      "run": "drill-size2-stop",
+      "driver": "closed_loop",
+      "plan_prefer": "fewest_moves",
+      "contract": {
+        "kind": "short_stop",
+        "max_diff": 1,
+        "max_actions": 12,
+        "stop_device": "A",
+        "authorized_steps": [2]
+      },
+      "clocks": [
+        {"device": "A", "node": null, "start": 0, "target": 2, "steps": [2]},
+        {"device": "B", "node": null, "start": 0, "target": 2, "steps": [2]}
+      ],
+      "faults": {},
+      "expect": {
+        "status": "completed",
+        "applied": [
+          {"device": "A", "step": 2, "from": 0, "to": 2},
+          {"device": "B", "step": 2, "from": 0, "to": 2}
+        ],
+        "moves_count": 2,
+        "stop_intervals": 1,
+        "stop_duration_min": 1,
+        "final": {"A": 2, "B": 2},
+        "actions_le": 12
+      }
+    },
+    {
+      "id": "offline-after-step-recovery",
+      "title": "可指定每步落库后失联：A 的首步 +1 落库后链路断开；重连+读回+对账后分步恢复，不重复执行已落库移动",
+      "run": "drill-offline",
+      "driver": "closed_loop",
+      "plan_prefer": "small_steps",
+      "allow_reconnect": true,
+      "contract": {
+        "kind": "no_stop",
+        "max_diff": 1,
+        "max_actions": 12
+      },
+      "clocks": [
+        {"device": "A", "node": null, "start": 0, "target": 2, "steps": [1, 2]},
+        {"device": "B", "node": null, "start": 0, "target": 2, "steps": [1, 2]}
+      ],
+      "faults": {"A:1": "offline_after"},
+      "expect": {
+        "status": "completed",
+        "applied": [
+          {"device": "A", "step": 1, "from": 0, "to": 1},
+          {"device": "B", "step": 1, "from": 0, "to": 1},
+          {"device": "A", "step": 1, "from": 1, "to": 2},
+          {"device": "B", "step": 1, "from": 1, "to": 2}
+        ],
+        "moves_count": 4,
+        "stop_intervals": 0,
+        "final": {"A": 2, "B": 2},
+        "max_action_diff": 1,
+        "actions_le": 12,
+        "timeline_kinds": ["link-down", "link-attach"]
+      }
+    },
+    {
+      "id": "generation-change-handover",
+      "title": "首步落库后节点代际改变并围栏：旧操作员新动作被拒，恢复可信代际后把已执行相位移交新操作员继续",
+      "run": "drill-gen",
+      "driver": "closed_loop",
+      "plan_prefer": "small_steps",
+      "bootstrap_nodes": true,
+      "generation_recovery": true,
+      "contract": {
+        "kind": "no_stop",
+        "max_diff": 1,
+        "max_actions": 12
+      },
+      "clocks": [
+        {"device": "A", "node": "gen-node-a", "start": 0, "target": 2, "steps": [1, 2]},
+        {"device": "B", "node": "gen-node-b", "start": 0, "target": 2, "steps": [1, 2]}
+      ],
+      "faults": {"A:1": "generation_after"},
+      "expect": {
+        "status": "completed",
+        "applied": [
+          {"device": "A", "step": 1, "from": 0, "to": 1},
+          {"device": "B", "step": 1, "from": 0, "to": 1},
+          {"device": "A", "step": 1, "from": 1, "to": 2},
+          {"device": "B", "step": 1, "from": 1, "to": 2}
+        ],
+        "moves_count": 4,
+        "stop_intervals": 0,
+        "final": {"A": 2, "B": 2},
+        "max_action_diff": 1,
+        "actions_le": 12,
+        "has_denied_generation": true,
+        "has_stale_denial": true,
+        "handovers": 1,
+        "timeline_kinds": ["generation-change", "operator-handover"]
+      }
+    },
+    {
+      "id": "ambiguous-unresolved-block",
+      "title": "落库后失联且不允许立即重连：两个物理结果当时无法区分，控制器必须停在待证状态，不得推出未证实安全的下一步",
+      "run": "drill-ambiguous",
+      "driver": "closed_loop",
+      "plan_prefer": "small_steps",
+      "allow_reconnect": false,
+      "contract": {
+        "kind": "no_stop",
+        "max_diff": 1,
+        "max_actions": 12
+      },
+      "clocks": [
+        {"device": "A", "node": null, "start": 0, "target": 2, "steps": [1, 2]},
+        {"device": "B", "node": null, "start": 0, "target": 2, "steps": [1, 2]}
+      ],
+      "faults": {"A:1": "offline_after"},
+      "expect": {
+        "status": "blocked_ambiguous",
+        "moves_count": 1,
+        "actions_le": 12
+      }
+    }
+  ]
+}
